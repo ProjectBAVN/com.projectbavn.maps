@@ -1,0 +1,40 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/main.qml</file>
+        <file>certificates/globalsign-r3.pem</file>
+        <file>tiles/osm/14/4707/8033.png</file>
+        <file>tiles/osm/14/4707/8034.png</file>
+        <file>tiles/osm/14/4707/8035.png</file>
+        <file>tiles/osm/14/4708/8033.png</file>
+        <file>tiles/osm/14/4708/8034.png</file>
+        <file>tiles/osm/14/4708/8035.png</file>
+        <file>tiles/osm/14/4709/8033.png</file>
+        <file>tiles/osm/14/4709/8034.png</file>
+        <file>tiles/osm/14/4709/8035.png</file>
+        <file>tiles/osm/15/9415/16067.png</file>
+        <file>tiles/osm/15/9415/16068.png</file>
+        <file>tiles/osm/15/9415/16069.png</file>
+        <file>tiles/osm/15/9415/16070.png</file>
+        <file>tiles/osm/15/9415/16071.png</file>
+        <file>tiles/osm/15/9416/16067.png</file>
+        <file>tiles/osm/15/9416/16068.png</file>
+        <file>tiles/osm/15/9416/16069.png</file>
+        <file>tiles/osm/15/9416/16070.png</file>
+        <file>tiles/osm/15/9416/16071.png</file>
+        <file>tiles/osm/15/9417/16067.png</file>
+        <file>tiles/osm/15/9417/16068.png</file>
+        <file>tiles/osm/15/9417/16069.png</file>
+        <file>tiles/osm/15/9417/16070.png</file>
+        <file>tiles/osm/15/9417/16071.png</file>
+        <file>tiles/osm/15/9418/16067.png</file>
+        <file>tiles/osm/15/9418/16068.png</file>
+        <file>tiles/osm/15/9418/16069.png</file>
+        <file>tiles/osm/15/9418/16070.png</file>
+        <file>tiles/osm/15/9418/16071.png</file>
+        <file>tiles/osm/15/9419/16067.png</file>
+        <file>tiles/osm/15/9419/16068.png</file>
+        <file>tiles/osm/15/9419/16069.png</file>
+        <file>tiles/osm/15/9419/16070.png</file>
+        <file>tiles/osm/15/9419/16071.png</file>
+    </qresource>
+</RCC>

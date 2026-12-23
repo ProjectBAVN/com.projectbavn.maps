@@ -1,0 +1,16 @@
+{
+    "id": "com.projectbavn.maps",
+    "icon": {
+        "normal": "",
+        "pressed": "",
+        "disable": ""
+    },
+    "main": "MapsApp",
+    "type": "native",
+    "version": "1.2.3",
+    "defaultWindowType": "fullscreen",
+    "title": "Mapas",
+    "globalEnv": ["qt", "dbus_session"],
+    "supportedWindowType": ["NORMAL"],
+    "lafApiVersion": "2.0"
+}

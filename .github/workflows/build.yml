@@ -1,0 +1,43 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    container:
+      image: ghcr.io/projectbavn/medianav-sdk:qt5.6.2-ci
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ARMhf binary
+        run: |
+          mkdir -p /build /workspace/projects /workspace/scripts
+          ln -sfn /opt/medianav/build/* /build/
+          ln -sfn "$GITHUB_WORKSPACE" "/workspace/projects/com.projectbavn.maps"
+          cp scripts/check_abi.sh /workspace/scripts/check_abi.sh
+          bash /opt/medianav/ci-build.sh "projects/com.projectbavn.maps"
+          (cd dist && sha256sum "MapsApp" appinfo.json > SHA256SUMS.txt)
+      - name: Read version
+        id: meta
+        run: |
+          VER=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' appinfo.json | head -n1)
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.meta.outputs.version }}
+          name: com.projectbavn.maps v${{ steps.meta.outputs.version }}
+          files: |
+            dist/MapsApp
+            dist/appinfo.json
+            dist/SHA256SUMS.txt
